@@ -1,0 +1,231 @@
+.container,
+.containerLight {
+  position: relative;
+  width: 100%;
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.4s ease;
+  padding-top: 80px;
+}
+
+.container {
+  background-color: #050505;
+}
+.containerLight {
+  background-color: #e8ebf2;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(80, 140, 255, 0.15),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(60, 200, 255, 0.1),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #050505 0%, #0b0d14 100%);
+}
+
+.atmosphereLight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.55),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(110, 160, 245, 0.22),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(90, 200, 255, 0.18),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #e8ebf2 0%, #dbe1ec 100%);
+}
+
+.movingOrb,
+.movingOrbLight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 750px;
+  height: 750px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+.movingOrb {
+  background: radial-gradient(
+    circle,
+    rgba(140, 190, 255, 0.38),
+    transparent 65%
+  );
+  filter: blur(100px);
+}
+.movingOrbLight {
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(
+    circle,
+    rgba(100, 160, 255, 0.3),
+    transparent 65%
+  );
+  filter: blur(95px);
+}
+
+.movingOrbSecondary,
+.movingOrbSecondaryLight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+.movingOrbSecondary {
+  background: radial-gradient(
+    circle,
+    rgba(80, 210, 255, 0.28),
+    transparent 65%
+  );
+  filter: blur(110px);
+}
+.movingOrbSecondaryLight {
+  background: radial-gradient(
+    circle,
+    rgba(70, 210, 255, 0.25),
+    transparent 65%
+  );
+  filter: blur(105px);
+}
+
+.noise,
+.noiseLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.noise {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.noiseLight {
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.headingGlow,
+.headingGlowLight {
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  transform: translateY(-50%);
+  width: 450px;
+  height: 250px;
+  border-radius: 50%;
+  filter: blur(55px);
+  z-index: -1;
+  pointer-events: none;
+}
+.headingGlow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22),
+    transparent 70%
+  );
+}
+.headingGlowLight {
+  background: radial-gradient(
+    circle,
+    rgba(100, 150, 255, 0.18),
+    transparent 70%
+  );
+}
+
+.contentContainer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 6%;
+  margin: 0 auto;
+}
+.contentTextBox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.title,
+.titleLight {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem 0;
+  max-width: 900px;
+}
+.title {
+  color: #ffffff;
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+.titleLight {
+  color: #0b0d14;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.subtitle,
+.subtitleLight {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0;
+  max-width: 700px;
+  line-height: 1.5;
+}
+.subtitle {
+  color: rgba(255, 255, 255, 0.75);
+}
+.subtitleLight {
+  color: rgba(11, 13, 20, 0.75);
+}
+
+@media (max-width: 768px) {
+  .contentTextBox {
+    align-items: center;
+    text-align: center;
+  }
+  .headingGlow,
+  .headingGlowLight {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+  }
+}

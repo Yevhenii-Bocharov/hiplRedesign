@@ -1,0 +1,90 @@
+.container,
+.containerLight {
+  width: 100%;
+
+  padding: 7rem 0 4rem;
+
+  transition: background-color 0.4s ease;
+}
+
+.container {
+  background: #050505;
+}
+
+.containerLight {
+  background: #e8ebf2;
+}
+
+.wrapper {
+  width: 100%;
+
+  max-width: 1500px;
+
+  padding: 0 6%;
+
+  margin: 0 auto;
+}
+
+.title,
+.titleLight {
+  margin: 0;
+
+  font-size: clamp(3rem, 7vw, 5.5rem);
+
+  font-weight: 500;
+
+  letter-spacing: -0.04em;
+
+  line-height: 1;
+
+  opacity: 0;
+
+  transform: translateY(25px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.title {
+  color: #ffffff;
+}
+
+.titleLight {
+  color: #0b0d14;
+}
+
+.animated {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+.divider,
+.dividerLight {
+  margin-top: 3rem;
+
+  height: 1px;
+
+  width: 0;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.8s ease,
+    width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.divider {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dividerLight {
+  background: rgba(11, 13, 20, 0.08);
+}
+
+.dividerAnimated {
+  width: 100%;
+
+  opacity: 1;
+}

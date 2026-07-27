@@ -1,0 +1,177 @@
+/* =========================
+   DARK THEME
+========================= */
+.container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+}
+.background {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.1),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(120, 160, 255, 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      rgba(120, 200, 255, 0.08),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #050505, #0b0d14);
+}
+.lightOrb {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(150, 200, 255, 0.18),
+    transparent 65%
+  );
+  filter: blur(100px);
+}
+.logoGlow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.18),
+    transparent 70%
+  );
+  filter: blur(55px);
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+.containerLight {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8ebf2;
+}
+.backgroundLight {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Tone down central white spot from 0.95 to soft tint (0.35) */
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(90, 140, 255, 0.25),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(130, 190, 255, 0.22),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #f2f4f9, #dfe5ef);
+}
+.lightOrbLight {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 140, 255, 0.25), transparent 65%);
+  filter: blur(100px);
+}
+.logoGlowLight {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(70, 120, 255, 0.18),
+    transparent 70%
+  );
+  filter: blur(55px);
+}
+
+/* =========================
+   SHARED ELEMENTS
+========================= */
+.logoWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logoWrapper::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  /* Toned down from 0.5 white to a subtle blue-grey tint so it doesn't glare */
+  background: radial-gradient(
+    circle,
+    rgba(215, 225, 245, 0.3),
+    transparent 65%
+  );
+  filter: blur(45px);
+  z-index: 0;
+}
+.logo {
+  position: relative;
+  z-index: 2;
+  /* Strict sizing resets to isolate against page CSS leaks */
+  width: 280px;
+  height: auto;
+  max-width: 70vw;
+  max-height: none;
+  object-fit: contain;
+  aspect-ratio: auto;
+  user-select: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 45px rgba(255, 255, 255, 0.15));
+}
+.logoLight {
+  /* Boosted contrast & full opacity to pull logo out of background */
+  opacity: 1;
+  filter: brightness(0) saturate(100%) opacity(0.92)
+    drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+}
+.noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.noiseLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,175 @@
+.container,
+.containerLight {
+  width: 100%;
+  padding: 6rem 0;
+}
+
+.container {
+  background: #050505;
+}
+
+.containerLight {
+  background: #e8ebf2;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 0 4%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem 2rem;
+}
+
+.card {
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.imageBox {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: filter 0.6s ease;
+}
+
+.imageBox:hover .image {
+  filter: brightness(0.85) contrast(1.05);
+}
+
+.glassOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15));
+  pointer-events: none;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 90px;
+  margin: -45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.15);
+}
+
+.info {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title,
+.titleLight {
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.title {
+  color: white;
+}
+
+.titleLight {
+  color: #0b0d14;
+}
+
+.arrow {
+  font-size: 2rem;
+  color: white; // Default for dark theme
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.containerLight .arrow {
+  color: #0b0d14; // Matches the light theme title color
+}
+
+.card:hover .arrow {
+  transform: translateX(8px);
+}
+
+.description,
+.descriptionLight {
+  margin-top: 0.8rem;
+  max-width: 600px;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.description {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.descriptionLight {
+  color: rgba(11, 13, 20, 0.65);
+}
+
+.tags {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.tag,
+.tagLight {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  backdrop-filter: blur(12px);
+}
+
+.tag {
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tagLight {
+  color: #0b0d14;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imageBox {
+    height: 420px;
+  }
+}

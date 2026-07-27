@@ -1,0 +1,280 @@
+/* =========================
+   FOOTER THEME CONTROLLER
+========================= */
+.footer {
+  position: relative;
+  width: 100%;
+  margin-top: 0;
+  overflow: hidden;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+
+  /* --- DARK THEME (Default) --- */
+  &.dark {
+    background-color: #050505;
+    color: #ffffff;
+
+    .topGlow {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+      );
+    }
+
+    .logoImg {
+      filter: none;
+    }
+
+    .subTitle {
+      color: #ffffff;
+    }
+
+    .link {
+      color: rgba(255, 255, 255, 0.65);
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+
+    .linkUnderline {
+      background: #ffffff;
+    }
+
+    .divider {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .copyrightText {
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  /* --- LIGHT THEME --- */
+  &.light {
+    background-color: #e8ebf2;
+    color: #111111;
+
+    .topGlow {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 0, 0, 0.1),
+        transparent
+      );
+    }
+
+    .logoImg {
+      filter: invert(1);
+    }
+
+    .subTitle {
+      color: #111111;
+    }
+
+    .link {
+      color: rgba(17, 17, 17, 0.65);
+
+      &:hover {
+        color: #111111;
+      }
+    }
+
+    .linkUnderline {
+      background: #111111;
+    }
+
+    .divider {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .copyrightText {
+      color: rgba(17, 17, 17, 0.5);
+    }
+  }
+}
+
+/* Subtle top specular border line */
+.topGlow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 1px;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+.container {
+  width: 88%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 0 40px 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BRAND / LOGO ROW
+========================= */
+.brandRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.logoLink {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logoImgBox {
+  width: 320px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  background-image: url("../../../static/logod3.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: left center;
+  transition: filter 0.3s ease;
+}
+
+/* =========================
+   LINKS GRID
+========================= */
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.subTitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  transition: color 0.4s ease;
+}
+
+/* Link Styling with smooth underline transition */
+.link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 400;
+  margin-bottom: 14px;
+  padding: 2px 0;
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.linkUnderline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.4s ease;
+
+  .link:hover & {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* =========================
+   BOTTOM BAR & DIVIDER
+========================= */
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 60px;
+  margin-bottom: 30px;
+  transition: background-color 0.4s ease;
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyrightText {
+  font-size: 0.88rem;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.01em;
+  transition: color 0.4s ease;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 900px) {
+  .footer {
+    margin-top: 0;
+  }
+
+  .container {
+    padding: 60px 0 30px 0;
+  }
+
+  .linksGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .logoImgBox {
+    width: 250px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 600px) {
+  .linksGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .logoImgBox {
+    width: 220px;
+    height: 60px;
+  }
+
+  .divider {
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+
+  .copyrightText {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+}

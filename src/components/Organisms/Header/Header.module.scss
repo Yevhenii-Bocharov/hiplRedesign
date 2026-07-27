@@ -1,0 +1,358 @@
+/* =========================
+   BASE HEADER CONTAINERS
+========================= */
+.header,
+.headerLight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000;
+  background-color: transparent;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+
+/* =========================
+   ADAPTIVE GLASSMORPHISM (SCROLLED)
+========================= */
+.header.scrolled {
+  background-color: rgba(15, 17, 23, 0.313);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.headerLight.scrolled {
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   COMPACT LAYOUT & NAVBAR
+========================= */
+.toolbar {
+  width: 100%;
+  max-width: 1300px;
+  min-height: 56px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 6px 6%;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.controlsGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logoLink {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logo {
+  width: 115px;
+  height: 32px;
+  background-size: contain;
+  background-position: left center;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.logoDefault {
+  background-image: url("../../../static/logoh3.png");
+}
+
+.headerLight .logo {
+  filter: brightness(0) saturate(100%) opacity(0.9);
+}
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+.navLinks {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.headerLink {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 2px 0;
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease;
+
+  .header & {
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+
+    &:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+  }
+
+  .headerLight & {
+    color: #0b0d14;
+    text-shadow: none;
+
+    &:hover {
+      color: #000000;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.linkUnderline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .header & {
+    background: #ffffff;
+  }
+
+  .headerLight & {
+    background: #0b0d14;
+  }
+
+  .headerLink:hover & {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* =========================
+   FROSTED GLASS CONTACT BUTTON
+========================= */
+.glassContactBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border-radius: 9999px;
+  margin-right: 4px;
+  transition: all 0.25s ease;
+
+  .header & {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+      transform: translateY(-1px);
+    }
+  }
+
+  .headerLight & {
+    color: #0b0d14;
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* =========================
+   GLASS CONTROL BUTTON & HORIZONTAL DROPDOWN
+========================= */
+.settingsWrapper {
+  position: relative;
+}
+
+.glassButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  background-color: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease;
+
+  .header & {
+    color: #ffffff;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  .headerLight & {
+    color: #0b0d14;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border-color: rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+  }
+}
+
+.controlIcon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Premium Ultra-Glassy Horizontal Popup */
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(18, 20, 28, 0.5);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 100;
+}
+
+.dropdownMenuLight {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.langButton {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  width: 38px;
+  height: 38px;
+}
+
+.langText {
+  display: block;
+  line-height: 1;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 768px) {
+  .toolbar {
+    min-height: 50px;
+    padding: 4px 5%;
+  }
+
+  .logo {
+    width: 100px;
+    height: 28px;
+  }
+
+  .navContainer {
+    gap: 10px;
+  }
+
+  .navLinks {
+    gap: 14px;
+  }
+
+  .headerLink,
+  .glassContactBtn {
+    font-size: 0.85rem;
+  }
+
+  .glassContactBtn {
+    padding: 6px 14px;
+  }
+
+  .glassButton {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .langButton {
+    width: 34px;
+    height: 34px;
+  }
+
+  .controlIcon {
+    width: 16px;
+    height: 16px;
+  }
+}

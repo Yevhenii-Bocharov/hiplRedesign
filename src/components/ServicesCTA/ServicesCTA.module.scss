@@ -1,0 +1,143 @@
+.container,
+.containerLight {
+  position: relative;
+  width: 100%;
+  padding: 5rem 0 7rem 0;
+  transition: background-color 0.4s ease;
+  z-index: 2;
+}
+
+.container {
+  background-color: #050505;
+}
+
+.containerLight {
+  background-color: #e8ebf2;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 6%;
+  margin: 0 auto;
+}
+
+/* Stripped of all backgrounds and borders */
+.card,
+.cardLight {
+  position: relative;
+  padding: 2rem 0; /* Reduced padding since there is no bounding box */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.title,
+.titleLight {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 1.5rem 0;
+}
+
+.title {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+.titleLight {
+  color: #0b0d14;
+}
+
+.description,
+.descriptionLight {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  margin: 0 0 3rem 0;
+}
+
+.description {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.descriptionLight {
+  color: rgba(11, 13, 20, 0.68);
+}
+
+.actionWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* Glassmorphism Buttons remain intact */
+.ctaButton,
+.ctaButtonLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 1.04rem;
+  font-weight: 500;
+  padding: 1.15rem 2.5rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctaButton {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(140, 190, 255, 0.4);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(140, 190, 255, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+.ctaButtonLight {
+  background: rgba(255, 255, 255, 0.6);
+  color: rgba(11, 13, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(70, 120, 255, 0.45);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.08),
+      0 0 30px rgba(70, 120, 255, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+}
+
+.arrowIcon {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctaButton:hover .arrowIcon,
+.ctaButtonLight:hover .arrowIcon {
+  transform: translateX(4px);
+}

@@ -1,0 +1,230 @@
+/* =========================
+   CONTAINER BASE & THEMES
+========================= */
+.container,
+.containerLight {
+  margin-top: 50px;
+  min-height: 450px;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+  display: flex;
+  box-sizing: border-box;
+  transition:
+    background 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+
+  @media (max-width: 1280px) {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+  }
+}
+
+.container {
+  color: #ffffff;
+}
+
+.containerLight {
+  color: #0b0d14;
+}
+
+/* =========================
+   LAYOUT SECTIONS
+========================= */
+.buttonBox {
+  display: flex;
+  flex-direction: column;
+  margin-left: 70px;
+  margin-top: auto;
+  margin-bottom: auto;
+
+  @media (max-width: 1280px) {
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.title {
+  font-size: 40px;
+  width: 60%;
+  font-weight: 600;
+  min-width: 360px;
+  color: inherit;
+
+  @media (max-width: 1280px) {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 550px) {
+    text-align: center;
+    font-size: 30px;
+    min-width: 0;
+  }
+}
+
+.description {
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  max-width: 50%;
+  margin: auto auto;
+  margin-right: 50px;
+  line-height: 1.6;
+  color: inherit;
+  opacity: 0.9;
+
+  @media (max-width: 1280px) {
+    max-width: 100%;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 50px;
+  }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.boxDivider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  @media (max-width: 550px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.seeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 45px;
+  width: 160px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    transform 0.24s ease,
+    background-color 0.24s ease,
+    opacity 0.24s ease;
+
+  .container & {
+    background-color: #ffffff;
+    color: #0b0d14;
+  }
+
+  .containerLight & {
+    background-color: #0b0d14;
+    color: #ffffff;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+  }
+
+  @media (max-width: 768px) {
+    width: 130px;
+  }
+}
+
+.contactButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 45px;
+  width: 120px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    transform 0.24s ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+
+  .container & {
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.05);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.8);
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  .containerLight & {
+    color: #0b0d14;
+    border: 1px solid rgba(11, 13, 20, 0.2);
+    background-color: rgba(0, 0, 0, 0.03);
+
+    &:hover {
+      border-color: rgba(11, 13, 20, 0.6);
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 550px) {
+    width: 130px;
+  }
+}
+
+/* =========================
+   COLOR VARIANTS & GRADIENTS
+========================= */
+
+/* Dark Mode Variants */
+.container.red {
+  background: linear-gradient(
+    35deg,
+    rgba(114, 23, 56, 1) 0%,
+    rgba(223, 71, 70, 1) 100%
+  );
+}
+
+.container.blue {
+  background: linear-gradient(
+    35deg,
+    rgb(11, 117, 149) 0%,
+    rgb(46, 29, 204) 100%
+  );
+}
+
+.container.black {
+  background: linear-gradient(135deg, #050505 0%, #0b0d14 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Light Mode Variants */
+.containerLight.red {
+  background: linear-gradient(35deg, #ffeef2 0%, #ffd6d6 100%);
+  border: 1px solid rgba(223, 71, 70, 0.2);
+}
+
+.containerLight.blue {
+  background: linear-gradient(35deg, #eef7ff 0%, #d8e6ff 100%);
+  border: 1px solid rgba(46, 29, 204, 0.15);
+}
+
+.containerLight.black {
+  background: linear-gradient(135deg, #f2f4f9 0%, #dfe5ef 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}

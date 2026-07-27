@@ -1,0 +1,149 @@
+.pageWrapper,
+.pageWrapperLight {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.pageWrapper {
+  background: #050505;
+}
+
+.pageWrapperLight {
+  background: #e8ebf2;
+}
+
+.contentContainer {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= BACKGROUND ================= */
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #050505, #0b0d14);
+  z-index: 1;
+}
+
+.backgroundLight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f2f4f9, #dfe5ef);
+  z-index: 1;
+}
+
+/* ================= INTERACTIVE LIGHT ORBS ================= */
+
+.lightOrbWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lightOrb,
+.lightOrbLight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.lightOrb {
+  background: radial-gradient(
+    circle,
+    rgba(120, 170, 255, 0.18),
+    transparent 70%
+  );
+}
+
+.lightOrbLight {
+  background: radial-gradient(
+    circle,
+    rgba(90, 140, 255, 0.22),
+    transparent 70%
+  );
+}
+
+/* ================= SECONDARY INTERACTIVE LIGHT ================= */
+
+.secondaryLight,
+.secondaryLightLight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(110px);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.secondaryLight {
+  background: radial-gradient(
+    circle,
+    rgba(170, 120, 255, 0.12),
+    transparent 70%
+  );
+}
+
+.secondaryLightLight {
+  background: radial-gradient(
+    circle,
+    rgba(140, 100, 255, 0.15),
+    transparent 70%
+  );
+}
+
+/* ================= NOISE ================= */
+
+.noise,
+.noiseLight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 0.03;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= OVERLAY ================= */
+
+.overlayDark,
+.overlayLight {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  will-change: opacity;
+}
+
+.overlayDark {
+  background: #2a2a2a;
+}
+
+.overlayLight {
+  background: #c5c8d0;
+}

@@ -1,0 +1,466 @@
+/* =========================
+   CONTAINERS
+========================= */
+
+.container,
+.containerLight {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.4s ease;
+  padding: 8rem 0;
+}
+
+.container {
+  background-color: #050505;
+}
+
+.containerLight {
+  background-color: #e8ebf2;
+}
+
+/* =========================
+   ATMOSPHERE
+========================= */
+
+.atmosphere,
+.atmosphereLight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.atmosphere {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(80, 140, 255, 0.15),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(60, 200, 255, 0.1),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #050505 0%, #0b0d14 100%);
+}
+
+.atmosphereLight {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.4),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(90, 140, 255, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(130, 190, 255, 0.22),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #f2f4f9 0%, #dfe5ef 100%);
+}
+
+/* =========================
+   CURSOR ORBS
+========================= */
+
+.movingOrb,
+.movingOrbLight,
+.movingOrbSecondary,
+.movingOrbSecondaryLight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+.movingOrb {
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(
+    circle,
+    rgba(140, 190, 255, 0.38),
+    transparent 65%
+  );
+  filter: blur(100px);
+}
+
+.movingOrbLight {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(90, 140, 255, 0.35),
+    transparent 65%
+  );
+  filter: blur(100px);
+}
+
+.movingOrbSecondary {
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(
+    circle,
+    rgba(80, 210, 255, 0.28),
+    transparent 65%
+  );
+  filter: blur(110px);
+}
+
+.movingOrbSecondaryLight {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(120, 180, 255, 0.3),
+    transparent 65%
+  );
+  filter: blur(105px);
+}
+
+/* =========================
+   NOISE
+========================= */
+
+.noise,
+.noiseLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.noise {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.noiseLight {
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.contentContainer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 6%;
+  margin: auto;
+}
+
+.header {
+  max-width: 900px;
+  margin-bottom: 4rem;
+}
+
+.tag,
+.tagLight {
+  font-family: monospace;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  color: #8cbcff;
+}
+
+.tagLight {
+  color: #4678ff;
+}
+
+.title,
+.titleLight {
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.5rem;
+}
+
+.title {
+  color: white;
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.titleLight {
+  color: #0b0d14;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.subtitle,
+.subtitleLight {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.subtitleLight {
+  color: rgba(11, 13, 20, 0.7);
+}
+
+/* =========================
+   FORM GRID
+========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+/* =========================
+   GLASS CARDS
+========================= */
+
+.glass,
+.glassLight {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem;
+  border-radius: 32px;
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+.glass:hover,
+.glassLight:hover {
+  transform: translateY(-5px);
+}
+
+.glass {
+  background: rgba(18, 18, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.glassLight {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #0b0d14;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(90, 140, 255, 0.25),
+    transparent 45%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glassLight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(90, 140, 255, 0.15),
+    transparent 45%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass > *,
+.glassLight > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass h2,
+.glassLight h2 {
+  position: relative;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0 0 2rem;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+textarea {
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  outline: none;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.glass input,
+.glass textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.glass input::placeholder,
+.glass textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.glassLight input,
+.glassLight textarea {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(11, 13, 20, 0.12);
+  color: #0b0d14;
+}
+
+.glassLight input::placeholder,
+.glassLight textarea::placeholder {
+  color: rgba(11, 13, 20, 0.4);
+}
+
+input:focus,
+textarea:focus {
+  border-color: #4678ff;
+}
+
+textarea {
+  height: 160px;
+  resize: none;
+}
+
+/* =========================
+   BUTTON (Navbar Contact style match)
+========================= */
+
+.submitButton,
+.submitButtonLight {
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.submitButton {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.submitButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.submitButtonLight {
+  background: rgba(11, 13, 20, 0.06);
+  border: 1px solid rgba(11, 13, 20, 0.12);
+  color: #0b0d14;
+}
+
+.submitButtonLight:hover {
+  background: rgba(11, 13, 20, 0.12);
+  border-color: rgba(11, 13, 20, 0.25);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   CONTACT ITEMS
+========================= */
+
+.item {
+  margin-bottom: 2rem;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.item span {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  opacity: 0.55;
+  font-weight: 600;
+}
+
+.item p {
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentContainer {
+    padding: 0 5%;
+  }
+
+  .glass,
+  .glassLight {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title,
+  .titleLight {
+    font-size: 2.8rem;
+  }
+
+  .movingOrb,
+  .movingOrbLight,
+  .movingOrbSecondary,
+  .movingOrbSecondaryLight {
+    width: 400px;
+    height: 400px;
+  }
+}

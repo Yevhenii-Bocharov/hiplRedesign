@@ -1,0 +1,101 @@
+.container,
+.containerLight {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 35vh;
+
+  display: flex;
+
+  align-items: center;
+
+  transition: background-color 0.4s ease;
+
+  padding-top: 80px;
+}
+
+.container {
+  background: #050505;
+}
+
+.containerLight {
+  background: #e8ebf2;
+}
+
+.contentContainer {
+  width: 100%;
+
+  max-width: 1300px;
+
+  padding: 0 6%;
+
+  margin: 0 auto;
+}
+
+.contentTextBox {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+.title,
+.titleLight {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing: -0.04em;
+
+  margin: 0 0 1.5rem;
+
+  max-width: 900px;
+}
+
+.title {
+  color: #ffffff;
+}
+
+.titleLight {
+  color: #0b0d14;
+}
+
+.subtitle,
+.subtitleLight {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  max-width: 700px;
+
+  margin: 0;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.subtitleLight {
+  color: rgba(11, 13, 20, 0.7);
+}
+
+@media (max-width: 768px) {
+  .container,
+  .containerLight {
+    min-height: 50vh;
+
+    padding-top: 60px;
+  }
+
+  .contentTextBox {
+    align-items: center;
+
+    text-align: center;
+  }
+}
